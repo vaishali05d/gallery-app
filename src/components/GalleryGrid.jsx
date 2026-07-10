@@ -37,7 +37,7 @@ export default function GalleryGrid({ media, loading, onItemClick, onDelete }) {
           <ImageOff className="w-10 h-10" style={{ color: "#72a5d3" }} />
         </div>
         <p className="font-semibold text-lg" style={{ color: "#193f6e" }}>No media found</p>
-        <p className="text-sm mt-2" style={{ color: "#72a5d3" }}>
+        <p className="text-base mt-2" style={{ color: "#72a5d3" }}>
           Try a different filter or upload something new
         </p>
       </motion.div>
@@ -45,7 +45,7 @@ export default function GalleryGrid({ media, loading, onItemClick, onDelete }) {
   }
 
   return (
-    <div className="masonry-grid px-4 max-w-7xl mx-auto py-6">
+    <div className="masonry-grid px-4 max-w-7xl mx-auto py-8">
       {media.map((item, index) => (
         <MediaCard
           key={item.public_id}

@@ -103,8 +103,8 @@ export default function GalleryReel({ previewItems }) {
             fontWeight: 700,
             letterSpacing: ".15em",
             textTransform: "uppercase",
-            border: "1px solid rgba(177,211,227,.22)",
-            color: "rgba(177,211,227,.65)",
+            border: "1px solid rgba(177,211,227,.55)",
+            color: "rgba(177,211,227,.99)",
             marginBottom: 18,
           }}
         >
@@ -134,8 +134,8 @@ export default function GalleryReel({ previewItems }) {
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.12 }}
           style={{
-            fontSize: 16,
-            color: "rgba(177,211,227,.62)",
+            fontSize: "clamp(16px, 1.6vw, 18px)",
+            color: "rgba(177,211,227,.9)",
             maxWidth: 460,
             margin: "0 auto",
             lineHeight: 1.74,
@@ -176,14 +176,14 @@ export default function GalleryReel({ previewItems }) {
           </defs>
           {/* Drop shadow */}
           <path
-            d={`M 0 16 C 480 ${ROPE_H - 2}, 960 ${ROPE_H - 2}, 1440 16`}
+            d={`M 0 16 L 1440 16`}
             fill="none"
             stroke="rgba(0,0,0,.4)"
             strokeWidth="3.5"
           />
           {/* Glowing base */}
           <path
-            d={`M 0 16 C 480 ${ROPE_H - 2}, 960 ${ROPE_H - 2}, 1440 16`}
+            d={`M 0 16 L 1440 16`}
             fill="none"
             stroke="rgba(59,107,165,.45)"
             strokeWidth="3"
@@ -191,7 +191,7 @@ export default function GalleryReel({ previewItems }) {
           />
           {/* Dashed bright rope */}
           <path
-            d={`M 0 16 C 480 ${ROPE_H - 2}, 960 ${ROPE_H - 2}, 1440 16`}
+            d={`M 0 16 L 1440 16`}
             fill="none"
             stroke="rgba(177,211,227,.72)"
             strokeWidth="1.5"
@@ -206,7 +206,7 @@ export default function GalleryReel({ previewItems }) {
         <div
           style={{
             overflow: "hidden",
-            paddingTop: ROPE_H - 14,   // cards start 14px inside the rope area so pins touch the rope
+            paddingTop: 18,   // pin top = 22 - 6 = 16, aligns with the straight rope at y=16
             paddingBottom: 24,
             maskImage:
               "linear-gradient(to right,transparent 0%,black 5%,black 95%,transparent 100%)",

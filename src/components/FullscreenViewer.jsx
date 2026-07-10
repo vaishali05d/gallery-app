@@ -4,6 +4,23 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Download, Link, Play, Trash2, X, ZoomIn, ZoomOut } from "lucide-react";
 import { useEffect, useState } from "react";
 
+function copyFallback(text, onSuccess) {
+  const textarea = document.createElement("textarea");
+  textarea.value = text;
+  textarea.style.position = "fixed";
+  textarea.style.opacity = "0";
+  document.body.appendChild(textarea);
+  textarea.focus();
+  textarea.select();
+  try {
+    document.execCommand("copy");
+    onSuccess();
+  } catch {
+    // copying isn't supported in this browser — fail silently
+  }
+  document.body.removeChild(textarea);
+}
+
 export default function FullscreenViewer({ items, startIndex, onClose, onDelete }) {
   const [index, setIndex]   = useState(startIndex);
   const [zoomed, setZoomed] = useState(false);
@@ -54,9 +71,17 @@ export default function FullscreenViewer({ items, startIndex, onClose, onDelete 
   };
 
   const handleShare = () => {
-    navigator.clipboard.writeText(item.secure_url);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    const url = item.secure_url;
+    const showCopied = () => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    };
+
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(url).then(showCopied).catch(() => copyFallback(url, showCopied));
+    } else {
+      copyFallback(url, showCopied);
+    }
   };
 
   const fileName = item.public_id.split("/").pop();

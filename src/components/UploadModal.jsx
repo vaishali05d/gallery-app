@@ -105,7 +105,7 @@ export default function UploadModal({ open, onClose, onUploadDone, folders }) {
                 <h2 className="text-[1.35rem] sm:text-[1.7rem] font-bold tracking-tight" style={{ color: "#193f6e" }}>
                   Upload Media
                 </h2>
-                <p className="mt-1 text-sm sm:text-[0.98rem] leading-6" style={{ color: "#72a5d3" }}>
+                <p className="mt-1 text-base sm:text-[1.05rem] leading-6" style={{ color: "#72a5d3" }}>
                   Photos & videos go to Cloudinary
                 </p>
               </div>
@@ -265,7 +265,7 @@ export default function UploadModal({ open, onClose, onUploadDone, folders }) {
                       <p className="text-base sm:text-lg font-semibold" style={{ color: "#193f6e" }}>
                         Drop files here or click to browse
                       </p>
-                      <p className="text-xs sm:text-sm" style={{ color: "#72a5d3" }}>
+                      <p className="text-sm sm:text-base" style={{ color: "#72a5d3" }}>
                         JPG, PNG, MP4, MOV and more
                       </p>
                     </div>

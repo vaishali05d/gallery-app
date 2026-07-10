@@ -1,7 +1,14 @@
-import { Geist } from "next/font/google";
+import { Instrument_Serif } from "next/font/google";
 import "./globals.css";
+import AppShell from "@/components/AppShell";
 
-const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  variable: "--font-instrument",
+  weight: ["400"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
 
 export const metadata = {
   title: "PhotoVault — Your Personal Gallery",
@@ -11,8 +18,8 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className={`${geist.variable} antialiased`} style={{ backgroundColor: "#f0f7fa" }} suppressHydrationWarning>
-        {children}
+      <body className={`${instrumentSerif.variable} antialiased`} style={{ backgroundColor: "#f0f7fa" }} suppressHydrationWarning>
+        <AppShell>{children}</AppShell>
       </body>
     </html>
   );

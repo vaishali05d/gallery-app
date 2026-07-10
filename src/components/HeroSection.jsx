@@ -138,20 +138,72 @@ export default function HeroSection({ onUploadClick, onExploreClick, previewItem
       style={{
         position: "relative",
         minHeight: "100svh",
-        backgroundColor: "#f0f7fa",
+        backgroundColor: "#0d2a4a",
         overflow: "hidden",
         display: "flex",
         flexDirection: "column",
       }}
     >
+      {/* ── Blurred featured-image background ── */}
+      <AnimatePresence>
+        <motion.div
+          key={`bg-${featKey}`}
+          aria-hidden="true"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 1.1, ease: "easeInOut" }}
+          style={{
+            position: "absolute",
+            inset: 0,
+            pointerEvents: "none",
+            zIndex: 0,
+          }}
+        >
+          {featured?.secure_url ? (
+            <img
+              src={featured.secure_url}
+              alt=""
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                filter: "blur(2px) saturate(1)",
+                transform: "scale(1.08)",
+                transformOrigin: "center center",
+              }}
+              draggable={false}
+            />
+          ) : (
+            <div
+              style={{
+                width: "100%",
+                height: "100%",
+                background: featured?._bg || GRAD[0],
+                filter: "blur(28px)",
+                transform: "scale(1.08)",
+              }}
+            />
+          )}
+          {/* Dark overlay so text stays legible */}
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              background: "linear-gradient(135deg,rgba(10,26,50,.82) 0%,rgba(10,26,50,.65) 100%)",
+            }}
+          />
+        </motion.div>
+      </AnimatePresence>
+
       {/* ── Ambient background ── */}
       <div
         aria-hidden="true"
-        style={{ position: "absolute", inset: 0, overflow: "hidden", pointerEvents: "none" }}
+        style={{ position: "absolute", inset: 0, overflow: "hidden", pointerEvents: "none", zIndex: 1 }}
       >
         <div style={{ position: "absolute", top: -200, left: -200, width: 800, height: 800, borderRadius: "50%", background: "radial-gradient(circle,rgba(59,107,165,.09) 0%,transparent 65%)" }} />
         <div style={{ position: "absolute", bottom: -160, right: -160, width: 700, height: 700, borderRadius: "50%", background: "radial-gradient(circle,rgba(114,165,211,.11) 0%,transparent 65%)" }} />
-        <div style={{ position: "absolute", inset: 0, backgroundImage: "radial-gradient(circle,rgba(177,211,227,.55) 1px,transparent 1px)", backgroundSize: "32px 32px", opacity: .35 }} />
+        <div style={{ position: "absolute", inset: 0, backgroundImage: "radial-gradient(circle,rgba(177,211,227,.18) 1px,transparent 1px)", backgroundSize: "32px 32px", opacity: .35 }} />
       </div>
 
       {/* ── Two-column wrapper ── */}
@@ -165,12 +217,15 @@ export default function HeroSection({ onUploadClick, onExploreClick, previewItem
           // maxWidth: 1200,
           margin: "0 auto",
           width: "100%",
-          padding: "88px 30px 36px",
+          paddingLeft: 30,
+          paddingRight: 30,
+          paddingBottom: 36,
           position: "relative",
           zIndex: 10,
+          // sits above the blurred bg (z:0) and ambient (z:1)
           boxSizing: "border-box",
         }}
-        className="max-w-7xl"
+        className="max-w-7xl pt-18 sm:pt-22"
       >
         {/* ════ LEFT column ════ */}
         <div style={{ flex: 1, display: "flex", flexDirection: "column", minWidth: 0 }}>
@@ -179,32 +234,32 @@ export default function HeroSection({ onUploadClick, onExploreClick, previewItem
           <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", paddingBottom: 40 }}>
 
             {/* Badge */}
-            <motion.div
+            {/* <motion.div
               initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
               transition={{ duration: .5 }} style={{ marginBottom: 26 }}
             >
-              <span style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "6px 14px", borderRadius: 9999, fontSize: 12, fontWeight: 600, border: "1px solid rgba(59,107,165,.16)", backgroundColor: "rgba(59,107,165,.07)", color: "#3b6ba5" }}>
-                <span className="animate-pulse" style={{ width: 6, height: 6, borderRadius: "50%", backgroundColor: "#3b6ba5", display: "inline-block" }} />
+              <span style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "6px 14px", borderRadius: 9999, fontSize: 12, fontWeight: 600, border: "1px solid rgba(177,211,227,.28)", backgroundColor: "rgba(255,255,255,.08)", color: "#b1d3e3" }}>
+                <span className="animate-pulse" style={{ width: 6, height: 6, borderRadius: "50%", backgroundColor: "#72a5d3", display: "inline-block" }} />
                 Your personal cloud gallery
               </span>
-            </motion.div>
+            </motion.div> */}
 
             {/* H1 */}
             <motion.h1
               initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }}
               transition={{ duration: .65, delay: .08 }}
-              style={{ fontWeight: 900, lineHeight: 1.06, letterSpacing: "-0.03em", marginBottom: 20, fontSize: "clamp(2.6rem,4.5vw,4rem)", color: "#193f6e" }}
+              style={{ fontWeight: 1000, lineHeight: 1.06, letterSpacing: "-0.03em", marginBottom: 20, fontSize: "clamp(2.6rem,4.5vw,5rem)", color: "#ffffff", paddingTop:"30px" }}
             >
               Your Personal
               <br />
-              <span className="gradient-text">Photo Vault</span>
+              <span style={{ background: "linear-gradient(135deg,#7dd3fc,#a5f3fc,#ffffff)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>Photo Vault</span>
             </motion.h1>
 
             {/* Subtitle */}
             <motion.p
               initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}
               transition={{ duration: .55, delay: .18 }}
-              style={{ fontSize: 17, color: "#3b6ba5", lineHeight: 1.75, marginBottom: 32, maxWidth: 440 }}
+              style={{ fontSize: "clamp(18px, 2vw, 22px)", color: "white", lineHeight: 1.4, marginBottom: 32, maxWidth: 440 }}
             >
               Store, organize, and relive your memories. No Google Photos
               limits — your gallery, your rules.
@@ -219,7 +274,7 @@ export default function HeroSection({ onUploadClick, onExploreClick, previewItem
               <motion.button
                 whileHover={{ scale: 1.04 }} whileTap={{ scale: .97 }}
                 onClick={onUploadClick}
-                style={{ display: "flex", alignItems: "center", gap: 10, padding: "14px 24px", borderRadius: 16, fontWeight: 600, fontSize: 14, backgroundColor: "#193f6e", color: "#e1ebec", border: "none", cursor: "pointer", boxShadow: "0 8px 22px rgba(25,63,110,.26)" }}
+                style={{ display: "flex", alignItems: "center", gap: 10, padding: "14px 24px", borderRadius: 16, fontWeight: 600, fontSize: 18, background: "linear-gradient(135deg,#3b82f6,#0ea5e9)", color: "#ffffff", border: "none", cursor: "pointer", boxShadow: "0 8px 28px rgba(14,165,233,.45)" }}
               >
                 <Upload style={{ width: 16, height: 16 }} />
                 Upload Media
@@ -227,7 +282,7 @@ export default function HeroSection({ onUploadClick, onExploreClick, previewItem
               <motion.button
                 whileHover={{ scale: 1.04 }} whileTap={{ scale: .97 }}
                 onClick={onExploreClick}
-                style={{ display: "flex", alignItems: "center", gap: 10, padding: "14px 24px", borderRadius: 16, fontWeight: 600, fontSize: 14, backgroundColor: "rgba(25,63,110,.05)", color: "#193f6e", border: "1px solid rgba(25,63,110,.15)", cursor: "pointer" }}
+                style={{ display: "flex", alignItems: "center", gap: 10, padding: "14px 24px", borderRadius: 16, fontWeight: 600, fontSize: 18, backgroundColor: "rgba(255,255,255,.12)", color: "#ffffff", border: "1px solid rgba(255,255,255,.3)", cursor: "pointer", backdropFilter: "blur(10px)" }}
               >
                 Explore Gallery
                 <ArrowRight style={{ width: 16, height: 16 }} />
@@ -246,8 +301,8 @@ export default function HeroSection({ onUploadClick, onExploreClick, previewItem
                 { l: "Access",         v: "Anywhere" },
               ].map((s) => (
                 <div key={s.l}>
-                  <div style={{ fontWeight: 700, fontSize: 15, color: "#193f6e" }}>{s.v}</div>
-                  <div style={{ fontSize: 12, color: "#72a5d3" }}>{s.l}</div>
+                  <div style={{ fontWeight: 700, fontSize: 18, color: "#ffffff" }}>{s.v}</div>
+                  <div style={{ fontSize: 16, color: "rgba(177,211,227,.7)" }}>{s.l}</div>
                 </div>
               ))}
             </motion.div>
@@ -258,7 +313,7 @@ export default function HeroSection({ onUploadClick, onExploreClick, previewItem
             initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
             transition={{ delay: .5, duration: .6 }}
           >
-            <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: ".16em", textTransform: "uppercase", color: "#b1d3e3", marginBottom: 10 }}>
+            <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: ".16em", textTransform: "uppercase", color: "rgba(177,211,227,.6)", marginBottom: 10 }}>
               Gallery Preview
             </div>
 

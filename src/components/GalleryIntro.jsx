@@ -14,7 +14,7 @@ import { FolderOpen, Lock, Share2 } from "lucide-react";
  *  │ BL   │  BR  │
  *  └──────┴──────┘
  */
-const OUTER_RADIUS = 36;   // outer-corner radius (large)
+const OUTER_RADIUS = 66;   // outer-corner radius (large)
 const INNER_RADIUS = 1;    // inner-corner radius (small)
 const R = OUTER_RADIUS;
 const r = INNER_RADIUS;
@@ -149,7 +149,7 @@ export default function GalleryIntro({ previewItems, onExploreClick }) {
               style={{
                 display: "grid",
                 gridTemplateColumns: "1fr 1fr",
-                gap: 6,
+                gap: 12,
                 // borderRadius: OUTER_RADIUS,
                 overflow: "hidden",
                 backgroundColor: "#f0f7fa",
@@ -242,7 +242,7 @@ export default function GalleryIntro({ previewItems, onExploreClick }) {
           <motion.p
             variants={fadeUp}
             style={{
-              fontSize: 16,
+              fontSize: "clamp(16px, 1.6vw, 18px)",
               color: "#3b6ba5",
               lineHeight: 1.78,
               marginBottom: 38,
@@ -283,10 +283,10 @@ export default function GalleryIntro({ previewItems, onExploreClick }) {
                   <feat.icon style={{ width: 17, height: 17 }} />
                 </div>
                 <div>
-                  <div style={{ fontWeight: 700, fontSize: 14, color: "#193f6e", marginBottom: 3 }}>
+                  <div style={{ fontWeight: 700, fontSize: 16, color: "#193f6e", marginBottom: 3 }}>
                     {feat.title}
                   </div>
-                  <div style={{ fontSize: 14, color: "#72a5d3", lineHeight: 1.65 }}>
+                  <div style={{ fontSize: 16, color: "#72a5d3", lineHeight: 1.65 }}>
                     {feat.desc}
                   </div>
                 </div>

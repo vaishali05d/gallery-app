@@ -10,8 +10,12 @@ import GalleryGrid from "@/components/GalleryGrid";
 import GalleryIntro from "@/components/GalleryIntro";
 import GalleryReel from "@/components/GalleryReel";
 import HeroSection from "@/components/HeroSection";
-import Navbar from "@/components/Navbar";
 import UploadModal from "@/components/UploadModal";
+import PrivacySection from "@/components/PrivacySection";
+import OrganizeSection from "@/components/OrganizeSection";
+import CtaSection from "@/components/CtaSection";
+import SplitShowcase from "@/components/SplitShowcase";
+import { useApp } from "@/context/AppContext";
 
 // Extract subfolder from a cloudinary public_id like "my-gallery/travel/photo1"
 function getFolder(publicId) {
@@ -21,14 +25,18 @@ function getFolder(publicId) {
 }
 
 export default function Home() {
-  const [activeTab, setActiveTab]           = useState("home");
+  const { activeTab, setActiveTab, search, showUpload, setShowUpload } = useApp();
+
   const [allMedia, setAllMedia]             = useState([]);
   const [loading, setLoading]               = useState(true);
   const [filter, setFilter]                 = useState("all");
   const [selectedFolder, setSelectedFolder] = useState(null);
-  const [search, setSearch]                 = useState("");
-  const [showUpload, setShowUpload]         = useState(false);
   const [viewer, setViewer]                 = useState({ open: false, index: 0 });
+
+  // Clear folder selection when navigating away from the media tab
+  useEffect(() => {
+    if (activeTab !== "media") setSelectedFolder(null);
+  }, [activeTab]);
 
   // Fetch all media once
   const fetchMedia = useCallback(async () => {
@@ -71,7 +79,6 @@ export default function Home() {
     });
   }, [allMedia, selectedFolder, filter, search]);
 
-  // Viewer items are always filteredMedia so next/prev works correctly
   const handleItemClick = (index) => setViewer({ open: true, index });
   const handleViewerDelete = (publicId) => {
     setAllMedia((prev) => prev.filter((m) => m.public_id !== publicId));
@@ -86,14 +93,6 @@ export default function Home() {
 
   return (
     <div className="min-h-screen" style={{ backgroundColor: "#f0f7fa" }}>
-      <Navbar
-        activeTab={activeTab}
-        setActiveTab={(tab) => { setActiveTab(tab); if (tab !== "media") setSelectedFolder(null); }}
-        search={search}
-        setSearch={setSearch}
-        onUploadClick={() => setShowUpload(true)}
-      />
-
       {/* Page content */}
       <AnimatePresence mode="wait">
         {activeTab === "home" && (
@@ -110,44 +109,22 @@ export default function Home() {
               previewItems={allMedia.slice(0, 4)}
             />
 
-            <GalleryReel previewItems={allMedia.slice(0, 10)} />
-
             <GalleryIntro
               previewItems={allMedia.slice(0, 4)}
               onExploreClick={handleExplore}
             />
 
-            {/* Recent media preview on home */}
-            {allMedia.length > 0 && (
-              <section className="max-w-7xl mx-auto px-4 pb-16">
-                <div className="flex items-center justify-between mb-6">
-                  <h2 className="text-xl font-bold text-white">Recent Uploads</h2>
-                  <button
-                    onClick={handleExplore}
-                    className="text-purple-400 hover:text-purple-300 text-sm transition"
-                  >
-                    View all →
-                  </button>
-                </div>
-                <div className="masonry-grid">
-                  {allMedia.slice(0, 8).map((item, i) => (
-                    <div
-                      key={item.public_id}
-                      className="masonry-item rounded-2xl overflow-hidden cursor-zoom-in border border-white/5 hover:border-white/15 transition-all group"
-                      onClick={() => { setActiveTab("media"); handleItemClick(i); }}
-                    >
-                      {item.kind === "video" ? (
-                        <video src={item.secure_url} className="w-full block" muted playsInline preload="metadata" />
-                      ) : (
-                        <img src={item.secure_url} alt="" className="w-full block" loading="lazy" />
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </section>
-            )}
+            <GalleryReel previewItems={allMedia.slice(0, 10)} />
 
-            {/* Folders preview on home */}
+            <PrivacySection />
+
+            <OrganizeSection previewItems={allMedia.slice(0, 6)} />
+
+            <CtaSection
+              onUploadClick={() => setShowUpload(true)}
+              onExploreClick={handleExplore}
+            />
+
             {folders.length > 0 && (
               <FolderSection
                 folders={folders}
@@ -165,21 +142,23 @@ export default function Home() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="pt-16"
           >
-            <FilterBar
-              filter={filter}
-              setFilter={setFilter}
-              selectedFolder={selectedFolder}
-              setSelectedFolder={setSelectedFolder}
-              folders={folders}
-            />
-            <GalleryGrid
-              media={filteredMedia}
-              loading={loading}
-              onItemClick={handleItemClick}
-              onDelete={(id) => setAllMedia((prev) => prev.filter((m) => m.public_id !== id))}
-            />
+            <SplitShowcase previewItems={allMedia} />
+            <div className="pt-4">
+              <FilterBar
+                filter={filter}
+                setFilter={setFilter}
+                selectedFolder={selectedFolder}
+                setSelectedFolder={setSelectedFolder}
+                folders={folders}
+              />
+              <GalleryGrid
+                media={filteredMedia}
+                loading={loading}
+                onItemClick={handleItemClick}
+                onDelete={(id) => setAllMedia((prev) => prev.filter((m) => m.public_id !== id))}
+              />
+            </div>
           </motion.div>
         )}
 

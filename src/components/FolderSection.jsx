@@ -18,7 +18,7 @@ export default function FolderSection({ folders, onFolderClick, onUploadClick })
       <div className="flex items-center justify-between mb-8">
         <div>
           <h2 className="text-2xl font-bold" style={{ color: "#193f6e" }}>Folders</h2>
-          <p className="text-sm mt-1" style={{ color: "#72a5d3" }}>
+          <p className="text-base mt-1" style={{ color: "#72a5d3" }}>
             {folders.length} folder{folders.length !== 1 ? "s" : ""}
           </p>
         </div>
@@ -50,8 +50,8 @@ export default function FolderSection({ folders, onFolderClick, onUploadClick })
           >
             <FolderOpen className="w-8 h-8" style={{ color: "#72a5d3" }} />
           </div>
-          <p className="font-medium" style={{ color: "#193f6e" }}>No folders yet</p>
-          <p className="text-sm mt-1" style={{ color: "#72a5d3" }}>
+          <p className="font-medium text-lg" style={{ color: "#193f6e" }}>No folders yet</p>
+          <p className="text-base mt-1" style={{ color: "#72a5d3" }}>
             Upload media and choose a folder to organize it
           </p>
           <motion.button
